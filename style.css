@@ -1,0 +1,433 @@
+/* ==========================================================
+   Zainab Fatima | Portfolio Stylesheet
+   Palette:
+   - Main headings ........ purple
+   - Sub-heading ribbons .. light blue
+   - Content boxes ........ light yellow
+   - Section backgrounds .. alternating white / very pale blue
+   ========================================================== */
+
+:root {
+  --purple: #6a3fc9;
+  --purple-dark: #4f2ca0;
+  --purple-soft: #ece4ff;
+
+  --blue: #cfe8fb;
+  --blue-text: #1d4f7c;
+  --blue-pale: #f0f7fe;
+
+  --yellow: #fff6cc;
+  --yellow-border: #f3dd7e;
+  --yellow-deep: #ffecA0;
+
+  --text: #2f2b3d;
+  --muted: #5f5b72;
+  --white: #ffffff;
+
+  --shadow: 0 8px 22px rgba(106, 63, 201, 0.10);
+  --shadow-hover: 0 14px 30px rgba(106, 63, 201, 0.20);
+  --radius: 18px;
+}
+
+/* ---------- Reset & base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+ul, ol { list-style: none; }
+
+.container { width: min(1050px, 92%); margin: 0 auto; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 5%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--yellow-border);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+.nav-links { display: flex; align-items: center; gap: 26px; }
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+.nav-links a:hover { color: var(--purple); border-bottom-color: var(--purple); }
+.nav-links .nav-cta {
+  background: var(--purple);
+  color: #fff;
+  padding: 8px 22px;
+  border-radius: 50px;
+  border-bottom: none;
+}
+.nav-links .nav-cta:hover { background: var(--purple-dark); color: #fff; }
+
+.menu-toggle { display: none; }
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+.hamburger span {
+  width: 26px; height: 3px;
+  background: var(--purple);
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+/* ---------- Reusable parts ---------- */
+
+/* Light blue ribbon used for every sub heading */
+.ribbon {
+  display: inline-block;
+  background: var(--blue);
+  color: var(--blue-text);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 6px 18px;
+  border-radius: 8px;
+  border-left: 5px solid #7db9e8;
+  margin-bottom: 14px;
+}
+.section-head + .ribbon-center { margin-top: 0; }
+.ribbon-center { display: block; width: fit-content; margin: 46px auto 24px; font-size: 1.05rem; }
+
+/* Light yellow box used for content */
+.box {
+  background: var(--yellow);
+  border: 2px solid var(--yellow-border);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.box:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+
+.box-title { font-weight: 600; font-size: 1.05rem; color: var(--text); margin-bottom: 4px; }
+.box-text { color: var(--muted); font-size: 0.92rem; }
+
+.now-tag {
+  display: inline-block;
+  background: var(--purple);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 3px 14px;
+  border-radius: 50px;
+}
+
+/* ---------- Section layout ---------- */
+.section { padding: 90px 0; position: relative; }
+.section-white { background: var(--white); }
+.section-blue  { background: var(--blue-pale); }
+
+/* purple divider strip at the top of every section so the start is obvious */
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--purple) 0 40px, var(--yellow-border) 40px 80px);
+}
+
+.section-head { text-align: center; margin-bottom: 46px; }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  color: var(--purple);
+  line-height: 1.2;
+}
+.section-sub { color: var(--muted); margin-top: 6px; font-size: 0.97rem; }
+
+/* ---------- Hero / About ---------- */
+.hero {
+  min-height: 100vh;
+  padding: 120px 5% 70px;
+  background:
+    radial-gradient(circle at 90% 10%, var(--yellow-deep) 0, transparent 35%),
+    radial-gradient(circle at 5% 90%, var(--blue) 0, transparent 35%),
+    var(--white);
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  width: min(1050px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  grid-template-areas:
+    "text visual"
+    "glance glance";
+  gap: 40px 50px;
+  align-items: center;
+}
+.hero-text   { grid-area: text; }
+.hero-visual { grid-area: visual; display: flex; justify-content: center; }
+.glance-box  { grid-area: glance; background: var(--yellow); border: 2px solid var(--yellow-border);
+               border-radius: var(--radius); padding: 28px 32px; box-shadow: var(--shadow); }
+
+.section-tag {
+  display: inline-block;
+  background: var(--yellow);
+  border: 2px solid var(--yellow-border);
+  color: var(--purple-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 16px;
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.7rem, 6vw, 4.4rem);
+  line-height: 1.1;
+  color: var(--purple);
+  margin-bottom: 8px;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--blue-text);
+  margin-bottom: 20px;
+  padding-left: 14px;
+  border-left: 5px solid var(--blue);
+}
+
+.intro { color: var(--muted); max-width: 540px; margin-bottom: 12px; }
+
+.hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+.btn-primary,
+.btn-outline { border: 2px solid var(--purple); color: var(--purple); background: var(--white); }
+.btn-primary:hover,
+.btn-outline:hover { background: var(--purple); color: #fff; transform: translateY(-3px); }
+
+/* Photo frame with offset yellow + blue shapes */
+.photo-frame {
+  position: relative;
+  width: 270px; height: 270px;
+  border-radius: 28px;
+  background: var(--purple);
+  padding: 8px;
+  box-shadow: 14px 14px 0 var(--yellow-border), -10px -10px 0 var(--blue);
+}
+.avatar, .avatar-img {
+  width: 100%; height: 100%;
+  border-radius: 22px;
+  object-fit: cover;
+  background: var(--white);
+}
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+/* ---------- Bullets: simple dots ---------- */
+.list-dot li {
+  position: relative;
+  padding: 7px 0 7px 26px;
+  color: var(--text);
+  font-size: 0.97rem;
+}
+.list-dot li::before {
+  content: "";
+  position: absolute;
+  left: 6px; top: 50%;
+  transform: translateY(-50%);
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--purple);
+}
+
+/* ---------- Education: numbered steps ---------- */
+.edu-steps {
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.edu-steps .box { position: relative; padding-top: 44px; counter-increment: step; }
+.edu-steps .box::before {
+  content: counter(step);
+  position: absolute;
+  top: -22px; left: 24px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 5px var(--white);
+}
+.box-current { background: var(--yellow-deep); border-color: var(--purple); }
+
+/* ---------- Skills ---------- */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+
+/* ---------- Projects ---------- */
+/* numbered sub headings (1. Achievement, 2. Academic & Technical Work) */
+#projects .container { counter-reset: proj; }
+.ribbon-num { counter-increment: proj; }
+.ribbon-num::before {
+  content: counter(proj) ".";
+  display: inline-block;
+  min-width: 26px;
+  margin-right: 8px;
+  padding-right: 8px;
+  border-right: 2px solid var(--blue-text);
+  font-weight: 700;
+}
+
+/* dotted bullets for the items under Academic & Technical Work */
+.dot-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.dot-cards .box { padding-left: 58px; position: relative; }
+.dot-cards .box::before {
+  content: "";
+  position: absolute;
+  left: 26px; top: 32px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--purple);
+  box-shadow: 0 0 0 4px var(--purple-soft);
+}
+
+/* ---------- Workshops: roman numerals ---------- */
+.roman-list { counter-reset: ws; display: grid; gap: 22px; max-width: 800px; margin: 0 auto; }
+.roman-list .box { counter-increment: ws; padding-left: 96px; position: relative; }
+.roman-list .box::before {
+  content: counter(ws, upper-roman);
+  position: absolute;
+  left: 24px; top: 50%;
+  transform: translateY(-50%);
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  background: var(--purple);
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ---------- Contact ---------- */
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+.contact-list .box { text-align: center; }
+.contact-list a {
+  display: block;
+  color: var(--purple-dark);
+  font-weight: 500;
+  font-size: 0.9rem;
+  word-break: break-word;
+  border-bottom: 2px dashed var(--purple);
+  width: fit-content;
+  margin: 0 auto;
+}
+.contact-list a:hover { color: var(--purple); }
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  padding: 32px 5%;
+  background: var(--purple-dark);
+  color: #e6defa;
+  font-size: 0.9rem;
+}
+.to-top { display: inline-block; margin-top: 8px; color: var(--yellow-border); font-weight: 500; }
+.to-top:hover { text-decoration: underline; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    grid-template-areas: "visual" "text" "glance";
+    text-align: center;
+  }
+  .intro { margin-left: auto; margin-right: auto; }
+  .tagline { border-left: none; padding-left: 0; }
+  .hero-buttons { justify-content: center; }
+  .glance-box { text-align: left; }
+  .edu-steps, .contact-list { grid-template-columns: 1fr; }
+  .two-col, .dot-cards { grid-template-columns: 1fr; }
+  .edu-steps { gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav-links {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--white);
+    border-bottom: 3px solid var(--yellow-border);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .nav-links a { width: 100%; text-align: center; padding: 14px 0; border-bottom: none; }
+  .nav-links .nav-cta { border-radius: 0; background: var(--purple-soft); color: var(--purple); }
+  .menu-toggle:checked ~ .nav-links { max-height: 420px; }
+  .menu-toggle:checked ~ .hamburger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-toggle:checked ~ .hamburger span:nth-child(2) { opacity: 0; }
+  .menu-toggle:checked ~ .hamburger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+}
+
+@media (max-width: 520px) {
+  .section { padding: 70px 0; }
+  .photo-frame { width: 220px; height: 220px; }
+  .avatar { font-size: 3.8rem; }
+  .box { padding: 22px 20px; }
+  .dot-cards .box { padding-left: 54px; }
+  .roman-list .box { padding-left: 84px; }
+  .glance-box { padding: 22px 18px; }
+}
