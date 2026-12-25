@@ -106,7 +106,7 @@
     <section id="skills" class="section section-blue">
       <div class="container">
         <header class="section-head">
-          <h2 class="section-title">Skills &amp; Interests</h2>
+          <h2 class="section-title">Skills and Interests</h2>
           <p class="section-sub">What I can do and what excites me</p>
         </header>
 
@@ -140,7 +140,7 @@
     <section id="projects" class="section section-white">
       <div class="container">
         <header class="section-head">
-          <h2 class="section-title">Projects &amp; Achievements</h2>
+          <h2 class="section-title">Projects and Achievements</h2>
           <p class="section-sub">Proud moments and ongoing work</p>
         </header>
 
@@ -151,7 +151,7 @@
           <p class="box-text">Secured second position in an LFR competition, gaining exposure to robotics and practical engineering challenges.</p>
         </div>
 
-        <h3 class="ribbon ribbon-center ribbon-num">Academic &amp; Technical Work</h3>
+        <h3 class="ribbon ribbon-center ribbon-num">Academic and Technical Work</h3>
 
         <ul class="dot-cards">
           <li class="box">
@@ -188,7 +188,7 @@
             <p class="box-text">Exposure to line-following robotics and practical engineering applications.</p>
           </li>
           <li class="box">
-            <p class="box-title">UAV &amp; Drone Workshop</p>
+            <p class="box-title">UAV and Drone Workshop</p>
             <p class="box-text">Introduction to unmanned aerial vehicles, drone technology, and their applications.</p>
           </li>
           <li class="box">
@@ -227,9 +227,18 @@
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 Zainab Fatima. Designed &amp; built with HTML and CSS.</p>
+    <p>&copy; 2026 Zainab Fatima. Designed and built with HTML and CSS.</p>
     <a href="#home" class="to-top">Back to top</a>
   </footer>
+
+  <!-- Close the mobile menu after a link is tapped -->
+  <script>
+    document.querySelectorAll('.nav-links a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        document.getElementById('menu-toggle').checked = false;
+      });
+    });
+  </script>
 
 </body>
 </html>
