@@ -143,14 +143,8 @@ ul, ol { list-style: none; }
 .section-white { background: var(--white); }
 .section-blue  { background: var(--blue-pale); }
 
-/* purple divider strip at the top of every section so the start is obvious */
-.section::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 6px;
-  background: repeating-linear-gradient(90deg, var(--purple) 0 40px, var(--yellow-border) 40px 80px);
-}
+/* thin line that marks where each section starts */
+.section { border-top: 2px solid var(--purple-soft); }
 
 .section-head { text-align: center; margin-bottom: 46px; }
 
@@ -307,7 +301,7 @@ ul, ol { list-style: none; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
 
 /* ---------- Projects ---------- */
-/* numbered sub headings (1. Achievement, 2. Academic & Technical Work) */
+/* numbered sub headings (1. Achievement, 2. Academic and Technical Work) */
 #projects .container { counter-reset: proj; }
 .ribbon-num { counter-increment: proj; }
 .ribbon-num::before {
@@ -320,7 +314,7 @@ ul, ol { list-style: none; }
   font-weight: 700;
 }
 
-/* dotted bullets for the items under Academic & Technical Work */
+/* dotted bullets for the items under Academic and Technical Work */
 .dot-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -402,7 +396,7 @@ ul, ol { list-style: none; }
 }
 
 @media (max-width: 768px) {
-  .hamburger { display: flex; }
+  .hamburger { display: flex; padding: 12px 8px; margin: -6px -8px; }
   .nav-links {
     position: absolute;
     top: 100%; left: 0; right: 0;
@@ -416,7 +410,7 @@ ul, ol { list-style: none; }
   }
   .nav-links a { width: 100%; text-align: center; padding: 14px 0; border-bottom: none; }
   .nav-links .nav-cta { border-radius: 0; background: var(--purple-soft); color: var(--purple); }
-  .menu-toggle:checked ~ .nav-links { max-height: 420px; }
+  .menu-toggle:checked ~ .nav-links { max-height: min(420px, calc(100vh - 70px)); overflow-y: auto; }
   .menu-toggle:checked ~ .hamburger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
   .menu-toggle:checked ~ .hamburger span:nth-child(2) { opacity: 0; }
   .menu-toggle:checked ~ .hamburger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
@@ -428,6 +422,7 @@ ul, ol { list-style: none; }
   .avatar { font-size: 3.8rem; }
   .box { padding: 22px 20px; }
   .dot-cards .box { padding-left: 54px; }
-  .roman-list .box { padding-left: 84px; }
+  .roman-list .box { padding-left: 20px; }
+  .roman-list .box::before { position: static; transform: none; width: 44px; height: 44px; margin-bottom: 12px; }
   .glance-box { padding: 22px 18px; }
 }
